@@ -1,0 +1,21 @@
+<?php
+
+    include('../includes/dbconnection.php');
+
+    $fid = intval($_GET['fid']);//gradeId
+
+        $queryss=mysqli_query($con,"select * from tblproject where majorId=".$fid." ORDER BY projectName ASC");                        
+        $countt = mysqli_num_rows($queryss);
+
+        if($countt > 0){                       
+        echo '<label for="select" class=" form-control-label">Department</label>
+        <select required name="projectId" class="custom-select form-control">';
+        echo'<option value="">--Select Department--</option>';
+        while ($row = mysqli_fetch_array($queryss)) {
+        echo'<option value="'.$row['Id'].'" >'.$row['projectName'].'</option>';
+        }
+        echo '</select>';
+        }
+
+?>
+
